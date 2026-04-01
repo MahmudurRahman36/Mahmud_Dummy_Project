@@ -1,0 +1,79 @@
+@page
+@model Mahmud_Dummy_Project.Pages.UsersModel
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="container mt-5">
+    <h1>User Management</h1>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Add New User</h5>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="newUser.Name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="newUser.Name" asp-for="NewUser.Name" placeholder="Enter user name" required />
+                        <span asp-validation-for="NewUser.Name" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="newUser.Height" class="form-label">Height (cm)</label>
+                        <input type="number" step="0.01" class="form-control" id="newUser.Height" asp-for="NewUser.Height" placeholder="Enter height" required />
+                        <span asp-validation-for="NewUser.Height" class="text-danger"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add User</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5>Users List</h5>
+        </div>
+        <div class="card-body">
+            @if (Model.Users.Count == 0)
+            {
+                <p class="text-muted">No users found. Add a new user to get started.</p>
+            }
+            else
+            {
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Height (cm)</th>
+                            <th>Created At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model.Users)
+                        {
+                            <tr>
+                                <td>@user.Id</td>
+                                <td>@user.Name</td>
+                                <td>@user.Height.ToString("F2")</td>
+                                <td>@user.CreatedAt.ToString("g")</td>
+                                <td>
+                                    <form method="post" asp-page-handler="Delete" style="display: inline;">
+                                        <input type="hidden" name="id" value="@user.Id" />
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
